@@ -1,4 +1,5 @@
 import { CourseItem } from "../types";
+// import.meta.env.VITE_BACKEND_URL;
 
 export async function checkPrereqs(
   uid: string,
@@ -8,7 +9,7 @@ export async function checkPrereqs(
   const [term, year] = semesterId.split(" ");
   console.log("course", courseCode, " semesterId: ", semesterId);
   const resp = await fetch(
-    `http://localhost:3232/check-prereqs?uid=${encodeURIComponent(
+    `${import.meta.env.VITE_BACKEND_URL}/check-prereqs?uid=${encodeURIComponent(
       uid
     )}&code=${encodeURIComponent(courseCode)}&term=${encodeURIComponent(
       term

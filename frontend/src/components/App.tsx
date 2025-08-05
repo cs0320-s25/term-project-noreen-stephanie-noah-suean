@@ -84,7 +84,7 @@ function App() {
               </SignedOut>
               <SignedIn>
                 <div className="signed-in-buttons">
-                  <h3>Welcome!</h3>
+                  <h3>Welcome</h3>
                   <UserButton />
                 </div>
               </SignedIn>
@@ -104,7 +104,7 @@ function App() {
                 <HelpCircle />
               </button>
             </div>
-            {/* handles the disclaimer functionality */}        
+            {/* handles the disclaimer functionality */}
             {showDisclaimer && (
               <div className="disclaimer-overlay" onClick={handleClickOutside}>
                 <div className="disclaimer-box">

@@ -8,6 +8,7 @@ import { checkPrereqs } from "../utils/prereqUtils";
 import "../styles/Carousel.css";
 import "../styles/SemesterBox.css";
 import RightClickComponent from "./RightClick.tsx";
+// import.meta.env.VITE_BACKEND_URL;
 
 interface CarouselProps {
   viewCount: string;
@@ -120,12 +121,17 @@ export default function Carousel({
       });
       // this adds the new cpastone course to the api fetch
       if (checked) {
-        query.append("courseCode", courseCode); 
+        query.append("courseCode", courseCode);
       }
 
-      await fetch(`http://localhost:3232/update-capstone?${query.toString()}`, {
-        method: "POST",
-      });
+      await fetch(
+        `${
+          import.meta.env.VITE_BACKEND_URL
+        }/update-capstone?${query.toString()}`,
+        {
+          method: "POST",
+        }
+      );
 
       setCourses((prev) =>
         prev.map((c) => ({
@@ -148,7 +154,7 @@ export default function Carousel({
       if (!user?.id) return;
       try {
         const res = await fetch(
-          `http://localhost:3232/check-capstones?uid=${user.id}`
+          `${import.meta.env.VITE_BACKEND_URL}/check-capstones?uid=${user.id}`
         );
         const data = await res.json();
         if (data.user_capstone_eligible_courses) {
@@ -167,7 +173,9 @@ export default function Carousel({
 
       try {
         const response = await fetch(
-          `http://localhost:3232/get-user-courses-detailed?uid=${user.id}`
+          `${import.meta.env.VITE_BACKEND_URL}/get-user-courses-detailed?uid=${
+            user.id
+          }`
         );
         const data = await response.json();
         const semestersData = data.semesters as Record<
@@ -254,7 +262,9 @@ export default function Carousel({
 
     try {
       await fetch(
-        `http://localhost:3232/add-semester?uid=${user.id}&term=${term}&year=${year}`,
+        `${import.meta.env.VITE_BACKEND_URL}/add-semester?uid=${
+          user.id
+        }&term=${term}&year=${year}`,
         {
           method: "POST",
         }
@@ -277,7 +287,8 @@ export default function Carousel({
     const fetchCourseAvailability = async () => {
       try {
         const response = await fetch(
-          "http://localhost:3232/get-all-course-availability"
+          `${import.meta.env.VITE_BACKEND_URL}
+/get-all-course-availability`
         );
         const data = await response.json();
 
@@ -304,9 +315,9 @@ export default function Carousel({
     // if not in cache, fetch and update cache
     try {
       const response = await fetch(
-        `http://localhost:3232/check-semester?courseCode=${encodeURIComponent(
-          courseCode
-        )}`
+        `${
+          import.meta.env.VITE_BACKEND_URL
+        }/check-semester?courseCode=${encodeURIComponent(courseCode)}`
       );
       const data = await response.json();
 
@@ -368,7 +379,7 @@ export default function Carousel({
       });
       return;
     }
-    
+
     // checks if the course is offered
     const isOffered = await checkCourseOfferedInSemester(
       draggedCourse.courseCode,
@@ -469,7 +480,7 @@ export default function Carousel({
       const [term, year] = semesterId.split(" ");
       try {
         await fetch(
-          `http://localhost:3232/add-course?uid=${
+          `${import.meta.env.VITE_BACKEND_URL}/add-course?uid=${
             user.id
           }&code=${encodeURIComponent(
             searchCourse.courseCode
@@ -546,7 +557,7 @@ export default function Carousel({
       try {
         // deletes the course from the old semester
         await fetch(
-          `http://localhost:3232/remove-course?uid=${
+          `${import.meta.env.VITE_BACKEND_URL}/remove-course?uid=${
             user.id
           }&code=${encodeURIComponent(
             course.courseCode
@@ -558,7 +569,7 @@ export default function Carousel({
 
         // adds the course to the new semester
         await fetch(
-          `http://localhost:3232/add-course?uid=${
+          `${import.meta.env.VITE_BACKEND_URL}/add-course?uid=${
             user.id
           }&code=${encodeURIComponent(
             course.courseCode
@@ -659,7 +670,7 @@ export default function Carousel({
     try {
       // syncs to the backend
       await fetch(
-        `http://localhost:3232/add-course?uid=${
+        `${import.meta.env.VITE_BACKEND_URL}/add-course?uid=${
           user.id
         }&code=${encodeURIComponent(courseCode)}&title=${encodeURIComponent(
           title
@@ -692,7 +703,7 @@ export default function Carousel({
           (c) => !(c.courseCode === courseCode && c.semesterId === semesterId)
         );
 
-        // checks all prerequisites after course removal but uses the updated courses array 
+        // checks all prerequisites after course removal but uses the updated courses array
         // that no longer includes the deleted course
         setTimeout(() => {
           if (recheckAllPrereqs) {
@@ -723,8 +734,8 @@ export default function Carousel({
     if (currSemNum === "0") {
       newID = "1";
       index = 0;
-    // considers the case of an invalid semester id
-    } else if (index === -1) return boxIds; 
+      // considers the case of an invalid semester id
+    } else if (index === -1) return boxIds;
     else {
       newID = (Math.max(...boxIds.map(Number)) + 1).toString();
     }
@@ -738,7 +749,7 @@ export default function Carousel({
   const handleAddLeftSemester = (currSemNum: string) => {
     const index = boxIds.indexOf(`${currSemNum}`);
     // considers the case of an invalid semester id
-    if (index === -1) return boxIds; 
+    if (index === -1) return boxIds;
     const newID = (Math.max(...boxIds.map(Number)) + 1).toString();
 
     const newBoxIds = [...boxIds];
@@ -756,7 +767,9 @@ export default function Carousel({
 
     try {
       const res = await fetch(
-        `http://localhost:3232/remove-semester?uid=${user.id}&term=${term}&year=${year}`,
+        `${import.meta.env.VITE_BACKEND_URL}/remove-semester?uid=${
+          user.id
+        }&term=${term}&year=${year}`,
         {
           method: "POST",
         }
@@ -829,9 +842,9 @@ export default function Carousel({
       );
     };
     // handles viewport resize
-    updateScrollButtons(); 
+    updateScrollButtons();
     container.addEventListener("scroll", updateScrollButtons);
-    window.addEventListener("resize", updateScrollButtons); 
+    window.addEventListener("resize", updateScrollButtons);
 
     return () => {
       container.removeEventListener("scroll", updateScrollButtons);
@@ -843,7 +856,7 @@ export default function Carousel({
       if (!user?.id) return;
       try {
         const res = await fetch(
-          `http://localhost:3232/get-view?uid=${user.id}`
+          `${import.meta.env.VITE_BACKEND_URL}/get-view?uid=${user.id}`
         );
         const data = await res.json();
         if (data.view) {

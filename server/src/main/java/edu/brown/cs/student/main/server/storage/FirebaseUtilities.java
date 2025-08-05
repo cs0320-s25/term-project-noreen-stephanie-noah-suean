@@ -7,6 +7,7 @@ import com.google.cloud.firestore.*;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
 import com.google.firebase.cloud.FirestoreClient;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -19,19 +20,39 @@ public class FirebaseUtilities implements StorageInterface {
   private final Firestore db;
 
   public FirebaseUtilities() throws IOException {
-    String workingDirectory = System.getProperty("user.dir");
-    Path firebaseConfigPath =
-        Paths.get(workingDirectory, "src", "main", "resources", "firebase_config.json");
+//    String workingDirectory = System.getProperty("user.dir");
+//    Path firebaseConfigPath =
+//        Paths.get(workingDirectory, "src", "main", "resources", "firebase_config.json");
+//
+//    System.out.println("Checking for Firebase config file...");
+//    FileInputStream serviceAccount = new FileInputStream("/resources/firebase_config.json");
+//    File file = new File("/etc/secrets/firebase_config.json");
+//    System.out.println("Exists: " + file.exists());
+//    System.out.println("Readable: " + file.canRead());
+//
+//    FirebaseOptions options =
+//        new FirebaseOptions.Builder()
+//            .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+//            .build();
+//
+//    FirebaseApp.initializeApp(options);
+//    System.out.println("Apps initialized: " + FirebaseApp.getApps().size());
+//    this.db = FirestoreClient.getFirestore();
 
-    FileInputStream serviceAccount = new FileInputStream(firebaseConfigPath.toString());
+        String workingDirectory = System.getProperty("user.dir");
+        Path firebaseConfigPath =
+            Paths.get(workingDirectory, "src", "main", "resources", "firebase_config.json");
 
-    FirebaseOptions options =
-        new FirebaseOptions.Builder()
-            .setCredentials(GoogleCredentials.fromStream(serviceAccount))
-            .build();
+        FileInputStream serviceAccount = new FileInputStream(firebaseConfigPath.toString());
 
-    FirebaseApp.initializeApp(options);
-    this.db = FirestoreClient.getFirestore();
+
+        FirebaseOptions options =
+            new FirebaseOptions.Builder()
+                .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+                .build();
+
+        FirebaseApp.initializeApp(options);
+        this.db = FirestoreClient.getFirestore();
   }
 
   @Override
